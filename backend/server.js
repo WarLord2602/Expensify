@@ -32,6 +32,10 @@ const pool = mysql.createPool({
 });
 
 // --- API ROUTES ---
+// ## HEALTH CHECK ROUTE ##
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+});
 
 // ## SIGNUP ROUTE ##
 app.post('/api/auth/signup', async (req, res) => {
